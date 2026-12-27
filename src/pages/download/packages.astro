@@ -1,5 +1,6 @@
 ---
 import Command from "../../components/Command.astro";
+import License from "../../components/License.astro";
 import Rows from "../../components/Rows.astro";
 import Section from "../../components/Section.astro";
 import Page from "../../layouts/Page.astro";
@@ -109,6 +110,7 @@ const choices = systems.flatMap(({ id, processors, kind, install, firewall }) =>
                 <p>
                   <a class="button main" href={`${DOWNLOADS}/${file}`}>Download {file}</a>
                 </p>
+                <License />
                 <p class="small quiet">
                   If you download it on another computer, copy it to the machine. Or download it from
                   the machine itself:
@@ -160,6 +162,7 @@ const choices = systems.flatMap(({ id, processors, kind, install, firewall }) =>
             <p>
               <a class="button main" href={`${DOWNLOADS}/compose.yaml`}>Download compose.yaml</a>
             </p>
+            <License />
             <p class="small quiet">Or from the machine itself:</p>
             <Command lines={[`curl -fLO ${DOWNLOADS}/compose.yaml`]} />
           </div>

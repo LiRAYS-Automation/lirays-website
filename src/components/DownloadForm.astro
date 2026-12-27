@@ -1,34 +1,68 @@
 ---
-/** The form of GoHighLevel. Its own program gives it its height. */
+/** The form of GoHighLevel. It loads only when asked for, because it registers the visit. */
 import { FORM } from "../site.ts";
 
 const id = `inline-${FORM.id}`;
 ---
 
-<div>
-  <iframe
-    src={`${FORM.origin}/widget/form/${FORM.id}`}
-    {id}
-    title="Form to get the link of the download"
-    data-layout="{'id':'INLINE'}"
-    data-trigger-type="alwaysShow"
-    data-trigger-value=""
-    data-activation-type="alwaysActivated"
-    data-activation-value=""
-    data-deactivation-type="neverDeactivate"
-    data-deactivation-value=""
-    data-form-name="Form 9"
-    data-height="304"
-    data-layout-iframe-id={id}
-    data-form-id={FORM.id}
-    data-cookie-consent="true"
-    data-cookie-consent-provider="auto"></iframe>
+<div class="form">
+  <div class="ask">
+    <button class="button main" type="button">Open the form</button>
+    <p class="small quiet">
+      The form is a service of HighLevel. When it opens, it registers your visit and keeps an
+      identifier in your browser. <a href="/privacy">Privacy policy</a>
+    </p>
+  </div>
+  <template>
+    <iframe
+      src={`${FORM.origin}/widget/form/${FORM.id}`}
+      {id}
+      title="Form to get the link of the download"
+      data-layout="{'id':'INLINE'}"
+      data-trigger-type="alwaysShow"
+      data-trigger-value=""
+      data-activation-type="alwaysActivated"
+      data-activation-value=""
+      data-deactivation-type="neverDeactivate"
+      data-deactivation-value=""
+      data-form-name="Form 9"
+      data-height="304"
+      data-layout-iframe-id={id}
+      data-form-id={FORM.id}
+      data-cookie-consent="true"
+      data-cookie-consent-provider="auto"></iframe>
+    <script is:inline async src={`${FORM.origin}/js/form_embed.js`}></script>
+  </template>
 </div>
-<script is:inline async src={`${FORM.origin}/js/form_embed.js`}></script>
+
+<script>
+  document.querySelector(".form .ask button")?.addEventListener("click", ({ currentTarget }) => {
+    const form = currentTarget instanceof Element ? currentTarget.closest(".form") : undefined;
+    const template = form?.querySelector("template");
+    if (form && template) {
+      form.replaceChildren(document.importNode(template.content, true));
+    }
+  });
+</script>
 
 <style>
-  div {
+  .form {
     min-height: 304px;
+  }
+  .ask {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 24px;
+    border: 1px solid var(--ui-line);
+    border-radius: var(--brand-corner);
+    background: var(--ui-surface);
+  }
+  .button {
+    cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
   }
   iframe {
     display: block;

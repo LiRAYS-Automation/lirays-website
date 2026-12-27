@@ -1,21 +1,19 @@
 ---
 /** A page that is only text, such as the legal ones. */
-import Pending from "../components/Pending.astro";
 import Section from "../components/Section.astro";
 import Page from "./Page.astro";
 
 interface Props {
-  frontmatter: { title: string; description: string; isDraft?: boolean };
+  frontmatter: { title: string; description: string };
 }
 
-const { title, description, isDraft = false } = Astro.props.frontmatter;
+const { title, description } = Astro.props.frontmatter;
 ---
 
 <Page {title} {description}>
   <Section>
     <article>
       <h1>{title}</h1>
-      {isDraft && <Pending>Draft: a lawyer has to review it, and what is between [brackets] is not decided.</Pending>}
       <slot />
     </article>
   </Section>
