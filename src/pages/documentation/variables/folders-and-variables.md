@@ -119,7 +119,7 @@ Choose the variable and then **Edit**, **Move** or **Remove**. For a folder, ope
 | Change its unit or its limits | It applies from now on. No past value changes, and nothing is converted                                                       |
 | Remove it                     | It stops getting values and its alarms go with it. This cannot be undone. Its history stays in the server until it is too old |
 
-Before you remove something, the page says **which views use it**. A view that loses a variable goes on working, and says that it does not exist where its value was.
+Before you remove something, the page says **which views use it**. A view that loses a variable goes on working, and says **Not available** where its value was.
 
 A folder with a plant gateway cannot be removed until the gateway is.
 

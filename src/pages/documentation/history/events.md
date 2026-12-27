@@ -42,7 +42,7 @@ Choose an event:
 
 - **User**, with **See all they did**.
 - **Origin**: the web, a control room screen, the command line or a program, with its network address.
-- **Before** and **After**. In a change of settings, each thing that changed.
+- **Before** and **After**. In a change of settings, each thing that changed, such as **Alarm 1: Limit, From 85 to 95**.
 - **Result**: what the device answered.
 - **See the trend at that time**.
 - Its number and its fingerprint in the journal, which prove that nobody changed it. [Audit trail](/documentation/traceability/audit-trail) explains them.

@@ -41,6 +41,8 @@ What the server knows of itself are variables too, in the folder `/$system`. So 
 | `notifiers/<name>/state`    | Notifications do not go out                                                | Medium             |
 | `historian/behind`          | The history is 15 minutes behind                                           | Medium             |
 
+In **Alarms**, some of them say it in words, such as **The gateway wells is disconnected**, **The integration Boiler is failing**, **The notifier Plant mail is failing** and **Nobody has kept the key of the backups**.
+
 **Be sure that somebody is told.** Make a [rule of notification](/documentation/alarms/notifications#3-create-a-rule) for the folder `/$system`, to whoever maintains the server.
 
 An alarm about a notifier cannot arrive by that same notifier. If you can, have two.

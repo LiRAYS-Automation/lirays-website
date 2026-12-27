@@ -86,7 +86,7 @@ A view has no permissions of its own. Anybody can open any view, and each value 
 - **Use the gray that it comes with.** The colors of the alarms work because nothing else has color. A screen where everything is green and red hides the problem.
 - **One view for each task**, and not one for everything. Make one of the whole plant, one for each area, and join them with the widget [Link](/documentation/views/widgets#link), which also shows how many alarms are on the other side.
 - **Show numbers with their context.** A tank or a bar with its limits says more than a number alone.
-- **Few decimals.** A level of `56.2 %` is read faster than one of `56.19083 %`.
+- **Few decimals.** A level of `56.2 %` is read faster than one of `56.19 %`, which is what you see if you leave **Decimals** empty.
 - **Let what is dangerous ask first.** Buttons and switches do it, unless you change it.
 
 ## Two people at the same time

@@ -28,7 +28,7 @@ The menu at the top has every part of the program. The line below it always show
 
 <!-- -->
 
-> **There is already an alarm about `/$system/backups/key_saved`.** It asks you to keep the key of the backups somewhere safe. [Backups](/documentation/operation/backups) explains how. You can go on meanwhile.
+> **There is already an alarm: Nobody has kept the key of the backups.** It asks you to keep that key somewhere safe. [Backups](/documentation/operation/backups) explains how. You can go on meanwhile.
 
 ## 2. Make up the level of the tank
 

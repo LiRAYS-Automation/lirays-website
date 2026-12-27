@@ -25,7 +25,7 @@ A **view** is a drawing of the plant with its live values and its controls. When
 | The frame and the word blink                                   | Nobody has acknowledged it yet                                                                                                     |
 | Marks on a tank or on a bar, with a number                     | The limits of its alarms                                                                                                           |
 | A number in gray, with a reason below, such as **No new data** | The value is not reliable. It is the last one known. See [Values and their state](/documentation/variables/values-and-their-state) |
-| **It is not there, or you may not see it**                     | The variable was removed, or your role does not reach it                                                                           |
+| **Not available**, and a drawing of dashes                     | The variable was removed, or your role does not reach it. Its card says it                                                         |
 
 The words say the same as the colors, so nobody depends on telling one color from another.
 
