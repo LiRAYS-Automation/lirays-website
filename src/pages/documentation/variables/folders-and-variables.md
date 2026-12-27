@@ -70,7 +70,7 @@ Often you do not need to. When you add a point to an [integration](/documentatio
 | Number with decimals | Levels, pressures, temperatures      | The usual one for a measure                                                     |
 | Integer              | Counters, codes, set speeds          | Without decimals                                                                |
 | Yes or no            | Running, open, in fault              | Each view can show other words, such as Open and Closed                         |
-| Text                 | A lot number, the code of a reader   | Up to 4,096 characters. **Longest** makes it shorter                            |
+| Text                 | A lot number, the code of a reader   | Up to 256 characters. **Longest** changes it, up to 4,096                       |
 | Text from a list     | Auto or manual, the name of a recipe | Only the texts of the list are taken, each on its own line in **Allowed texts** |
 
 To give another type to a variable, create a new one. The old one keeps its history while it exists, and also after you remove it.
