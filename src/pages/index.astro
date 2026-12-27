@@ -48,9 +48,38 @@ const steps = [
   },
 ];
 const server = { name: "Server", text: "LiRAYS Scada", isOurs: true };
+
+const home = new URL("/", Astro.site).href;
+const company = `${home}#company`;
+/** What the search engines read about the company and the program, in the words of schema.org. */
+const facts = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": company,
+      name: "LiRAYS LLC",
+      url: home,
+      logo: new URL("/app-icon-180.png", Astro.site).href,
+      sameAs: [VIDEOS],
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: "LiRAYS Scada",
+      description:
+        "SCADA for industrial plants: live views, alarms and history in the browser, on your own Linux computer.",
+      url: home,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Linux",
+      offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+      publisher: { "@id": company },
+    },
+  ],
+};
 ---
 
 <Page title="SCADA for industrial plants" place="Product">
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(facts)} />
   <Section>
     <div class="lead stack">
       <h1>SCADA for industrial plants</h1>

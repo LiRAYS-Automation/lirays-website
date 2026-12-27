@@ -18,6 +18,7 @@ const {
   isHidden = false,
 } = Astro.props;
 const page = Astro.url.pathname.replace(/(index)?\.html$/, "").replace(/(.)\/$/, "$1");
+const address = new URL(page, Astro.site).href;
 const whole = page === "/" ? `LiRAYS Scada: ${title}` : `${title} | LiRAYS Scada`;
 ---
 
@@ -31,7 +32,9 @@ const whole = page === "/" ? `LiRAYS Scada: ${title}` : `${title} | LiRAYS Scada
     <meta property="og:title" content={whole}>
     <meta property="og:description" content={description}>
     <meta property="og:type" content="website">
+    <meta property="og:url" content={address}>
     <meta property="og:image" content={new URL("/share.png", Astro.site).href}>
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/app-icon-180.png">
@@ -39,9 +42,10 @@ const whole = page === "/" ? `LiRAYS Scada: ${title}` : `${title} | LiRAYS Scada
       isHidden ? (
         <meta name="robots" content="noindex">
       ) : (
-        <link rel="canonical" href={new URL(page, Astro.site).href}>
+        <link rel="canonical" href={address}>
       )
     }
+    <slot name="head" />
   </head>
   <body>
     <a class="skip button main" href="#content">Skip to the content</a>
