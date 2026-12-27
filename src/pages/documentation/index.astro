@@ -3,6 +3,7 @@ import Search from "../../components/Search.astro";
 import Section from "../../components/Section.astro";
 import { guidePages, sections } from "../../guide/pages.ts";
 import Page from "../../layouts/Page.astro";
+import { VIDEOS } from "../../site.ts";
 
 const all = guidePages();
 /** The page with this address, such as "alarms/email". */
@@ -78,6 +79,10 @@ const paths = [
         are new, begin with <a href={pageOf("first-steps/what-it-is").address}>What it is</a>. Then{" "}
         <a href={pageOf("first-steps/first-plant").address}>First plant</a> takes 15 minutes and needs no
         equipment.
+      </p>
+      <p>
+        If you prefer to watch, the <a href={VIDEOS}>video tutorials</a> on YouTube show the main tasks,
+        one in each short video.
       </p>
       <div class="search"><Search /></div>
     </div>

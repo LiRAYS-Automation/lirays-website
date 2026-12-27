@@ -2,6 +2,8 @@
 export const REPOSITORIES = "https://github.com/LiRAYS-Automation";
 export const DOWNLOADS = `${REPOSITORIES}/lirays-downloads/releases/latest/download`;
 export const COMPANY = "https://www.lirays.com";
+/** The channel with the video tutorials. */
+export const VIDEOS = "https://www.youtube.com/@LiRAYS_Automation";
 
 /** The form of GoHighLevel that asks for the email. Its look is in `forms/download.css`. */
 export const FORM = { id: "Y7geaulkE45twlmFf16p", origin: "https://ops-link.lirays.com" };

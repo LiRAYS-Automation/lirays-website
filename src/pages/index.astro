@@ -11,7 +11,7 @@ import views from "../images/card-views.png";
 import view from "../images/view.png";
 import viewNarrow from "../images/view-narrow.png";
 import Page from "../layouts/Page.astro";
-import { GUIDE } from "../site.ts";
+import { GUIDE, VIDEOS } from "../site.ts";
 
 const features = [
   {
@@ -106,7 +106,10 @@ const server = { name: "Server", text: "LiRAYS Scada", isOurs: true };
         ))
       }
     </ol>
-    <p><a href={GUIDE.installation}>Installation guide</a></p>
+    <p>
+      <a href={GUIDE.installation}>Installation guide</a>, or watch the <a href={VIDEOS}>video tutorials</a>{" "}
+      on YouTube.
+    </p>
   </Section>
 
   <Section title="Examples">
