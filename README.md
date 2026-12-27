@@ -20,9 +20,8 @@ such as a video or a legal text. The pages show it in a box with a dashed line.
 | `src/pages/documentation/`   | The documentation, one `.md` for each page, with its facts at the top                                                      |
 | `src/guide/`                 | The order of its menu, in `pages.ts`, where each page has to be, and its images. Its videos are in `public/documentation/` |
 | `src/images/`, `src/videos/` | Captures of the program with a simulated plant. A video is an `.mp4` and its cover, a `.png` with the same name            |
-| `src/brand/`                 | Copies of the exports of `lirays-brand`. Do not edit them                                                                  |
-| `forms/download.css`         | The look of the form of GoHighLevel. It is pasted there, in Styles > Advanced > Custom CSS                                 |
-| `emails/download.html`       | The email with the link of the download, also pasted there                                                                 |
+| `src/brand/`                 | The colors and the logo of LiRAYS. Do not edit them                                                                        |
+| `forms/download.css`         | The look of the download form                                                                                              |
+| `emails/download.html`       | The email with the link of the download                                                                                    |
 
-The license is that of the newest version in `lirays-downloads`. Before there is one, it is the one of
-`../lirays`.
+The text of the license comes from the newest version that can be downloaded.
