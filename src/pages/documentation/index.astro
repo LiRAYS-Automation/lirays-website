@@ -1,12 +1,158 @@
 ---
-import Pending from "../../components/Pending.astro";
+import Search from "../../components/Search.astro";
 import Section from "../../components/Section.astro";
+import { guidePages, sections } from "../../guide/pages.ts";
 import Page from "../../layouts/Page.astro";
+
+const all = guidePages();
+/** The page with this address, such as "alarms/email". */
+const pageOf = (name: string) => {
+  const page = all.find(({ address }) => address === `/documentation/${name}`);
+  if (!page) throw new Error(`the documentation has no page ${name}`);
+  return page;
+};
+
+const paths = [
+  {
+    who: "I operate the plant",
+    pages: ["views/working-with-views", "alarms/attending-alarms", "history/trends", "people/your-profile"],
+  },
+  {
+    who: "I build the project",
+    pages: [
+      "first-steps/first-plant",
+      "variables/folders-and-variables",
+      "equipment/integrations",
+      "views/view-editor",
+      "alarms/defining-alarms",
+      "alarms/notifications",
+    ],
+  },
+  {
+    who: "I run the server",
+    pages: [
+      "first-steps/requirements",
+      "first-steps/installation",
+      "operation/certificate",
+      "operation/backups",
+      "people/users",
+      "people/roles",
+      "operation/health",
+      "operation/updates",
+    ],
+  },
+  {
+    who: "I write programs",
+    pages: [
+      "programs/program-accounts",
+      "programs/python",
+      "programs/typescript",
+      "programs/rust",
+      "equipment/external-driver",
+      "programs/pages-of-another-site",
+    ],
+  },
+  {
+    who: "I audit the plant",
+    pages: [
+      "traceability/traceability",
+      "traceability/audit-trail",
+      "traceability/reconstruct-an-incident",
+      "people/roles",
+      "traceability/standards-and-regulated-industries",
+    ],
+  },
+].map(({ who, pages }) => ({ who, pages: pages.map(pageOf) }));
 ---
 
-<Page title="Documentation" place="Documentation">
+<Page
+  title="Documentation"
+  description="How to install, build, operate and audit a plant with LiRAYS Scada, step by step."
+  place="Documentation"
+>
   <Section>
-    <h1>Documentation</h1>
-    <Pending>The documentation</Pending>
+    <div class="stack">
+      <h1>Documentation</h1>
+      <p class="lead">
+        How to install LiRAYS Scada, build a plant with it, operate it and audit it, step by step. If you
+        are new, begin with <a href={pageOf("first-steps/what-it-is").address}>What it is</a>. Then{" "}
+        <a href={pageOf("first-steps/first-plant").address}>First plant</a> takes 15 minutes and needs no
+        equipment.
+      </p>
+      <div class="search"><Search /></div>
+    </div>
+  </Section>
+  <Section>
+    <div class="stack">
+      <h2>Where to begin</h2>
+      <ul class="columns">
+        {
+          paths.map(({ who, pages }) => (
+            <li class="stack close">
+              <h3>{who}</h3>
+              <ol>
+                {pages.map(({ title, address }) => (
+                  <li>
+                    <a href={address}>{title}</a>
+                  </li>
+                ))}
+              </ol>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </Section>
+  <Section>
+    <div class="stack">
+      <h2>Every page</h2>
+      <div class="sections">
+        {
+          sections().map(({ name, about, pages }) => (
+            <section>
+              <h3>{name}</h3>
+              <p class="small quiet">{about}</p>
+              <ul>
+                {pages.map(({ title, address }) => (
+                  <li>
+                    <a href={address}>{title}</a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
+        }
+      </div>
+    </div>
   </Section>
 </Page>
+
+<style>
+  .search {
+    max-width: 480px;
+  }
+  .columns {
+    gap: 32px 40px;
+  }
+  li {
+    padding: 2px 0;
+  }
+  .columns > li {
+    flex: 1 1 200px;
+  }
+  ol {
+    padding-left: 20px;
+  }
+  .sections {
+    columns: 3 280px;
+    column-gap: 40px;
+  }
+  section {
+    padding-bottom: 28px;
+    break-inside: avoid;
+  }
+  section ul {
+    padding: 6px 0 0;
+    list-style: none;
+  }
+</style>

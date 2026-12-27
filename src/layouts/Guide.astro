@@ -1,0 +1,328 @@
+---
+/** A page of the documentation: its menu, who it is for, and the pages before and after it. */
+import type { MarkdownHeading } from "astro";
+import GuideMenu from "../components/GuideMenu.astro";
+import Search from "../components/Search.astro";
+import { inline } from "../guide/inline.ts";
+import { type Facts, guidePages } from "../guide/pages.ts";
+import Page from "./Page.astro";
+
+interface Props {
+  frontmatter: Facts;
+  headings: MarkdownHeading[];
+}
+
+const { frontmatter, headings } = Astro.props;
+const { title, description, role, time, reviewed } = frontmatter;
+const pages = guidePages();
+const address = Astro.url.pathname.replace(/(\.html|\/)$/, "");
+const at = pages.findIndex((page) => page.address === address);
+const [before, after] = [pages[at - 1], pages[at + 1]];
+const parts = headings.filter(({ depth }) => depth === 2);
+const facts = [
+  ["For", frontmatter.for],
+  ["You need", role],
+  ["Time", time],
+  ["Reviewed", reviewed],
+].flatMap(([name, value]) => (value ? [{ name, html: inline(value) }] : []));
+---
+
+<Page {title} {description} place="Documentation">
+  <div class="guide">
+    <aside>
+      <Search />
+      <details class="menu">
+        <summary class="button">Menu of the documentation</summary>
+        <GuideMenu {address} />
+      </details>
+      <div class="menu-wide"><GuideMenu {address} /></div>
+    </aside>
+    <article>
+      <p class="small quiet">{pages[at]?.section}</p>
+      <h1>{title}</h1>
+      <p>{description}</p>
+      <dl>
+        {
+          facts.map(({ name, html }) => (
+            <div>
+              <dt>{name}</dt>
+              <dd set:html={html} />
+            </div>
+          ))
+        }
+      </dl>
+      {
+        parts.length > 2 && (
+          <nav class="parts" aria-label="On this page">
+            <p class="small quiet">On this page</p>
+            <ul>
+              {parts.map(({ slug, text }) => (
+                <li>
+                  <a href={`#${slug}`}>{text}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
+      <slot />
+      <nav class="around" aria-label="Pages before and after">
+        {
+          before && (
+            <a href={before.address}>
+              <span>Before</span>
+              {before.title}
+            </a>
+          )
+        }
+        {
+          after && (
+            <a class="after" href={after.address}>
+              <span>Next</span>
+              {after.title}
+            </a>
+          )
+        }
+      </nav>
+    </article>
+  </div>
+</Page>
+
+<script>
+  // The captures have two pixels for each one of the screen. A small one keeps its real size.
+  const SMALL = 1100;
+  // A picture opens whole, and a block of code can be copied.
+  for (const image of document.querySelectorAll<HTMLImageElement>("article figure img")) {
+    const width = Number(image.getAttribute("width"));
+    if (width < SMALL && !image.src.includes(".svg")) image.style.width = `${width / 2}px`;
+    const link = document.createElement("a");
+    link.href = image.src;
+    link.title = "Open the picture";
+    image.replaceWith(link);
+    link.append(image);
+  }
+  for (const code of document.querySelectorAll<HTMLElement>("article pre")) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "Copy";
+    button.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(code.textContent ?? "");
+      button.textContent = "Copied";
+      setTimeout(() => {
+        button.textContent = "Copy";
+      }, 2000);
+    });
+    const block = document.createElement("div");
+    block.className = "code";
+    code.replaceWith(block);
+    block.append(code, button);
+  }
+</script>
+
+<style>
+  .guide {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 760px);
+    gap: 64px;
+    max-width: calc(var(--width) + 2 * var(--side));
+    margin: 0 auto;
+    padding: var(--section) var(--side) 64px;
+  }
+  aside {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .menu-wide {
+    position: sticky;
+    top: 24px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+  }
+  .menu {
+    display: none;
+  }
+  .menu > summary {
+    width: 100%;
+    list-style: none;
+    cursor: pointer;
+  }
+  dl {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 20px 0 32px;
+    padding: 16px;
+    border: 1px solid var(--ui-line);
+    background: var(--ui-surface);
+    font-size: var(--brand-text-small);
+  }
+  dl div {
+    display: flex;
+    gap: 16px;
+  }
+  dt {
+    flex: 0 0 72px;
+    color: var(--ui-text-quiet);
+  }
+  .parts ul {
+    padding: 4px 0 0;
+    columns: 2 260px;
+    column-gap: 32px;
+    list-style: none;
+  }
+  .parts li {
+    padding: 3px 0;
+    break-inside: avoid;
+  }
+  .parts {
+    margin-bottom: 32px;
+  }
+  .around {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 56px;
+  }
+  .around a {
+    flex: 1 1 240px;
+    padding: 12px 16px;
+    border: 1px solid var(--ui-line);
+    background: var(--ui-surface);
+    font-weight: var(--brand-weight-strong);
+    text-decoration: none;
+  }
+  .around a:hover {
+    border-color: var(--ui-outline);
+  }
+  .around span {
+    display: block;
+    color: var(--ui-text-quiet);
+    font-size: var(--brand-text-small);
+    font-weight: 400;
+  }
+  .after {
+    text-align: right;
+  }
+
+  article {
+    min-width: 0;
+  }
+  h1 {
+    margin: 4px 0 12px;
+  }
+  article :global(h2) {
+    margin: 48px 0 16px;
+    padding-top: 24px;
+    border-top: 1px solid var(--ui-line);
+  }
+  article :global(h3) {
+    margin: 32px 0 8px;
+    font-size: 18px;
+  }
+  article > :global(p + p),
+  article :global(li p + p) {
+    margin-top: 12px;
+  }
+  article > :global(ul),
+  article > :global(ol),
+  article :global(li > ul),
+  article :global(li > ol) {
+    margin: 12px 0;
+    padding-left: 24px;
+  }
+  article > :global(ul > li),
+  article > :global(ol > li) {
+    margin: 8px 0;
+  }
+  article :global(.contains-task-list) {
+    padding-left: 0;
+    list-style: none;
+  }
+  article :global(li::marker) {
+    font-weight: var(--brand-weight-strong);
+  }
+  article :global(:not(pre) > code) {
+    padding: 1px 5px;
+    border: 1px solid var(--ui-line);
+    background: var(--ui-surface);
+    overflow-wrap: anywhere;
+  }
+  article :global(.wide) {
+    margin: 16px 0;
+    overflow-x: auto;
+  }
+  article :global(.wide [align="right"]),
+  article :global(.wide [style*="right"]) {
+    white-space: nowrap;
+  }
+  article :global(.wide code) {
+    overflow-wrap: normal;
+  }
+  article :global(blockquote) {
+    margin: 20px 0;
+    padding: 14px 16px;
+    border: 1px solid var(--ui-outline);
+    background: var(--ui-surface);
+  }
+  article :global(figure) {
+    margin: 28px 0;
+  }
+  article :global(figure img),
+  article :global(video) {
+    width: 100%;
+    max-width: 100%;
+    border: 1px solid var(--ui-outline);
+    background: var(--ui-surface);
+  }
+  article :global(video) {
+    margin: 28px 0;
+  }
+  article :global(figcaption) {
+    margin-top: 8px;
+    color: var(--ui-text-quiet);
+    font-size: var(--brand-text-small);
+  }
+  article :global(pre) {
+    margin: 0;
+    /* biome-ignore lint/complexity/noImportantStyles: the colors of the code put theirs in the element */
+    background: var(--ui-surface) !important;
+  }
+  /* So that the button does not cover the end of a long line. */
+  article :global(pre code) {
+    display: inline-block;
+    padding-right: 72px;
+  }
+  article :global(.code) {
+    position: relative;
+    margin: 16px 0;
+  }
+  article :global(.code button) {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    padding: 4px 10px;
+    border: 1px solid var(--ui-line);
+    border-radius: var(--brand-corner);
+    background: var(--ui-surface);
+    color: inherit;
+    font: inherit;
+    font-size: var(--brand-text-small);
+    cursor: pointer;
+  }
+  @media (width < 1000px) {
+    .guide {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+    .menu {
+      display: block;
+    }
+    .menu-wide {
+      display: none;
+    }
+    article :global(.wide :is(th, td):last-child) {
+      min-width: 170px;
+    }
+  }
+</style>

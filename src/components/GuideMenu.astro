@@ -1,0 +1,66 @@
+---
+import { sections } from "../guide/pages.ts";
+
+interface Props {
+  address: string;
+}
+
+const { address } = Astro.props;
+---
+
+<nav aria-label="Documentation">
+  <a href="/documentation">All the documentation</a>
+  {
+    sections().map(({ name, pages }) => (
+      <details open={pages.some((page) => page.address === address)}>
+        <summary>{name}</summary>
+        <ul>
+          {pages.map((page) => (
+            <li>
+              <a href={page.address} aria-current={page.address === address ? "page" : undefined}>
+                {page.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    ))
+  }
+</nav>
+
+<style>
+  nav {
+    display: flex;
+    flex-direction: column;
+    font-size: var(--brand-text-small);
+    line-height: 1.4;
+  }
+  a {
+    text-decoration: none;
+  }
+  nav > a,
+  summary {
+    padding: 8px 0;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: var(--brand-weight-strong);
+  }
+  ul {
+    padding: 0 0 8px 14px;
+    list-style: none;
+  }
+  li a {
+    display: block;
+    padding: 5px 0 5px 12px;
+    border-left: 1px solid var(--ui-line);
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  [aria-current] {
+    border-left: 3px solid var(--ui-text);
+    padding-left: 10px;
+    font-weight: var(--brand-weight-strong);
+  }
+</style>

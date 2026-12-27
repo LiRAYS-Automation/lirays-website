@@ -9,13 +9,13 @@ export const FORM = { id: "Y7geaulkE45twlmFf16p", origin: "https://ops-link.lira
 /** The email for who wants to talk to us. */
 export const EMAIL = "info@lirays.com";
 
-/** Where each subject is explained. They all go to the first page until theirs exist. */
+/** Where the documentation explains what other pages link to. */
 export const GUIDE = {
   start: "/documentation",
-  features: "/documentation",
-  installation: "/documentation",
-  firstPlant: "/documentation",
-  certificate: "/documentation",
-  gateways: "/documentation",
-  testedSizes: "/documentation",
+  features: "/documentation/first-steps/what-it-is",
+  installation: "/documentation/first-steps/installation",
+  firstPlant: "/documentation/first-steps/first-plant",
+  certificate: "/documentation/operation/certificate",
+  gateways: "/documentation/equipment/plant-gateways",
+  testedSizes: "/documentation/operation/tested-sizes",
 };

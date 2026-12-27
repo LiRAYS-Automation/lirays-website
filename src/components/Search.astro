@@ -1,0 +1,110 @@
+---
+/** Finds the pages of the documentation, and the parts of each one, by their words. */
+---
+
+<search>
+  <label>
+    <span class="small quiet">Search the documentation</span>
+    <input type="search" autocomplete="off" spellcheck="false">
+  </label>
+  <p class="small quiet" role="status"></p>
+  <ul></ul>
+</search>
+
+<script>
+  interface Entry {
+    title: string;
+    about: string;
+    place: string;
+    address: string;
+  }
+  const MOST = 12;
+  let entries: Promise<Entry[]> | undefined;
+  const plain = (text: string) => text.toLowerCase();
+
+  /** The entries that have every word, first those that have them in their title. */
+  const search = (all: Entry[], words: string[]) => {
+    const has = (text: string) => words.every((word) => plain(text).includes(word));
+    const inTitle = all.filter(({ title }) => has(title));
+    const elsewhere = all.filter(
+      ({ title, about, place }) => !has(title) && has(`${title} ${about} ${place}`),
+    );
+    return [...inTitle, ...elsewhere].slice(0, MOST);
+  };
+
+  for (const box of document.querySelectorAll("search")) {
+    const input = box.querySelector("input");
+    const list = box.querySelector("ul");
+    const status = box.querySelector("p");
+    input?.addEventListener("input", async () => {
+      entries ??= fetch("/documentation/search.json").then((answer) => answer.json());
+      const words = plain(input.value).split(/\s+/).filter(Boolean);
+      const found = words.length > 0 ? search(await entries, words) : [];
+      list?.replaceChildren(
+        ...found.map(({ title, place, address }) => {
+          const link = document.createElement("a");
+          link.href = address;
+          const where = document.createElement("span");
+          where.textContent = place;
+          link.append(title, where);
+          const item = document.createElement("li");
+          item.append(link);
+          return item;
+        }),
+      );
+      if (status) status.textContent = words.length > 0 && found.length === 0 ? "Nothing found" : "";
+    });
+  }
+</script>
+
+<style>
+  search {
+    position: relative;
+    display: block;
+  }
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  input {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--ui-outline);
+    border-radius: var(--brand-corner);
+    background: var(--ui-surface);
+    color: inherit;
+    font: inherit;
+  }
+  p:not(:empty) {
+    padding-top: 8px;
+  }
+  ul {
+    position: absolute;
+    z-index: 1;
+    width: 100%;
+    min-width: min(320px, 100vw - 2 * var(--side));
+    padding: 0;
+    background: var(--ui-surface);
+    list-style: none;
+  }
+  ul:not(:empty) {
+    border: 1px solid var(--ui-outline);
+    border-top: 0;
+  }
+  ul :global(a) {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 12px;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+  ul :global(a:hover) {
+    background: var(--ui-background);
+  }
+  ul :global(span) {
+    color: var(--ui-text-quiet);
+    font-size: var(--brand-text-small);
+  }
+</style>
