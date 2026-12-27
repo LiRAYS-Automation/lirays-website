@@ -51,7 +51,7 @@ They tell people and programs about the alarms. They go in [Notifications](/docu
 ## If the one you need is not here
 
 1. **Write a small program.** An [External driver](/documentation/equipment/external-driver) is a program of yours, in Python, Rust or TypeScript. Many devices have a library already, so the program is short: read, publish, wait. In LiRAYS Scada it looks like any other integration, with its state, its messages and its alarms.
-2. **Tell us.** Write to [info@lirays.com](mailto:info@lirays.com) with the equipment, its model and how it communicates. What people ask for decides which plugins come first.
+2. **Tell us.** Write to [info@mail.lirays.com](mailto:info@mail.lirays.com) with the equipment, its model and how it communicates. What people ask for decides which plugins come first.
 
 ## Related pages
 

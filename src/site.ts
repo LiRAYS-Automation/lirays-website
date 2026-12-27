@@ -9,7 +9,7 @@ export const VIDEOS = "https://www.youtube.com/@LiRAYS_Automation";
 export const FORM = { id: "Y7geaulkE45twlmFf16p", origin: "https://ops-link.lirays.com" };
 
 /** The email for who wants to talk to us. */
-export const EMAIL = "info@lirays.com";
+export const EMAIL = "info@mail.lirays.com";
 
 /** Where the documentation explains what other pages link to. */
 export const GUIDE = {

@@ -99,7 +99,7 @@ LiRAYS Scada has no certificate of any part. These are the things that help with
 5. Check the audit trail each month, and keep the fingerprint outside.
 6. Do not update a validated system without your own test. See [Updates](/documentation/operation/updates).
 
-Tell us what your industry needs: [info@lirays.com](mailto:info@lirays.com). It helps us to decide what comes first.
+Tell us what your industry needs: [info@mail.lirays.com](mailto:info@mail.lirays.com). It helps us to decide what comes first.
 
 ## The official texts
 

@@ -7,7 +7,7 @@ description: What LiRAYS LLC knows about the people who visit this website or do
 
 In force since 27 December 2026.
 
-This page says what we do with the data of who visits liraysautomation.com, asks for the download or writes to us. "We" is LiRAYS LLC, 14951 Walden Springs Way, Apt 201, Jacksonville, FL 32258, United States. We decide how those data are used, and you can write to us at [info@lirays.com](mailto:info@lirays.com).
+This page says what we do with the data of who visits liraysautomation.com, asks for the download or writes to us. "We" is LiRAYS LLC, 14951 Walden Springs Way, Apt 201, Jacksonville, FL 32258, United States. We decide how those data are used, and you can write to us at [info@mail.lirays.com](mailto:info@mail.lirays.com).
 
 ## The website
 
@@ -74,7 +74,7 @@ We and those companies work in the United States, and your data are kept there o
 
 ## Your rights
 
-Wherever you live, you can ask us which data we have about you, and ask us to correct them, give you a copy or delete them. You can also object to a use. Write to [info@lirays.com](mailto:info@lirays.com). We answer within 30 days, at no cost, and we may ask you to prove that the email is yours.
+Wherever you live, you can ask us which data we have about you, and ask us to correct them, give you a copy or delete them. You can also object to a use. Write to [info@mail.lirays.com](mailto:info@mail.lirays.com). We answer within 30 days, at no cost, and we may ask you to prove that the email is yours.
 
 If you live in the European Union or the United Kingdom, you can also complain to the data protection authority of your country.
 

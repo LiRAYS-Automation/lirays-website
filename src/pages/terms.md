@@ -55,4 +55,4 @@ If these terms change, the new date will be at the beginning. The new ones apply
 
 ## Contact
 
-Write to us at [info@lirays.com](mailto:info@lirays.com).
+Write to us at [info@mail.lirays.com](mailto:info@mail.lirays.com).

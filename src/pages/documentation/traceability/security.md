@@ -83,7 +83,7 @@ What they did stays, with their name.
 
 ## Tell us about a problem of security
 
-If you find one, write to [info@lirays.com](mailto:info@lirays.com) before you publish it, with the steps to repeat it. We answer, and we tell you when it is fixed.
+If you find one, write to [info@mail.lirays.com](mailto:info@mail.lirays.com) before you publish it, with the steps to repeat it. We answer, and we tell you when it is fixed.
 
 ## Related pages
 

@@ -122,7 +122,7 @@ docker compose up -d
 
 ## Ask for help
 
-Write to [info@lirays.com](mailto:info@lirays.com). The free version comes without support, and we can help as paid work. Say what you did, what you expected and what happened, and add what these say. They have no passwords, but **read them before you send them**, because they have the names of your plant:
+Write to [info@mail.lirays.com](mailto:info@mail.lirays.com). The free version comes without support, and we can help as paid work. Say what you did, what you expected and what happened, and add what these say. They have no passwords, but **read them before you send them**, because they have the names of your plant:
 
 ```bash
 lirays-server --version
