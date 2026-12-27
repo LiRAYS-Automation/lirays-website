@@ -1,0 +1,64 @@
+---
+import "../styles.css";
+import Footer from "../components/Footer.astro";
+import Header, { type Place } from "../components/Header.astro";
+
+interface Props {
+  title: string;
+  place?: Place;
+  description?: string;
+  /** Out of the search engines. */
+  isHidden?: boolean;
+}
+
+const {
+  title,
+  place,
+  description = "SCADA for industrial plants: live views, alarms and history in the browser, on your own Linux computer. Free, including in production.",
+  isHidden = false,
+} = Astro.props;
+const page = Astro.url.pathname.replace(/(index)?\.html$/, "").replace(/(.)\/$/, "$1");
+const whole = page === "/" ? `LiRAYS Scada: ${title}` : `${title} | LiRAYS Scada`;
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>{whole}</title>
+    <meta name="description" content={description}>
+    <meta property="og:title" content={whole}>
+    <meta property="og:description" content={description}>
+    <meta property="og:type" content="website">
+    <meta property="og:image" content={new URL("/share.png", Astro.site).href}>
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/app-icon-180.png">
+    {
+      isHidden ? (
+        <meta name="robots" content="noindex">
+      ) : (
+        <link rel="canonical" href={new URL(page, Astro.site).href}>
+      )
+    }
+  </head>
+  <body>
+    <a class="skip button main" href="#content">Skip to the content</a>
+    <Header {place} />
+    <main id="content"><slot /></main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 1;
+  }
+  .skip:not(:focus) {
+    clip-path: inset(50%);
+  }
+</style>

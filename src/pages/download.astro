@@ -1,0 +1,92 @@
+---
+import DownloadForm from "../components/DownloadForm.astro";
+import Rows from "../components/Rows.astro";
+import Section from "../components/Section.astro";
+import Table from "../components/Table.astro";
+import Page from "../layouts/Page.astro";
+---
+
+<Page
+  title="Download"
+  description="Download LiRAYS Scada for Linux. Free, including in production, with no limit of variables, views or users."
+>
+  <Section>
+    <div class="columns">
+      <div class="stack">
+        <h1>Download</h1>
+        <p>
+          Enter your email and we will send you the link to the latest version. It is free, including
+          in production, with no limit of variables, views or users.
+        </p>
+        <p>
+          A server and a plant gateway use the same package. Operators install nothing: they open it
+          in a browser, on Windows, Mac or a phone.
+        </p>
+      </div>
+      <div class="form"><DownloadForm /></div>
+    </div>
+  </Section>
+
+  <Section>
+    <div class="columns">
+      <div class="block">
+        <h2>Packages</h2>
+        <Table
+          head={["System", "Package"]}
+          rows={[
+            ["Debian 12, Raspberry Pi OS, Ubuntu 22.04, or later", ".deb"],
+            ["Red Hat, Rocky or Alma 9, or later", ".rpm"],
+            ["Other Linux", ".tar.gz"],
+            ["Docker", "Container image"],
+          ]}
+        />
+        <p>
+          All of them for 64-bit Intel, AMD and ARM processors. There is no installer for Windows or
+          Mac.
+        </p>
+      </div>
+      <div class="block">
+        <h2>Hardware</h2>
+        <Table
+          head={["Use", "Recommended"]}
+          rows={[
+            ["One plant", "Raspberry Pi 4 or 5 with 4 GB, or similar, with an SSD"],
+            ["Several plants", "4 processors, 8 GB of memory and 100 GB of SSD"],
+            ["Plant gateway", "Raspberry Pi with 2 GB, or an industrial computer"],
+          ]}
+        />
+      </div>
+    </div>
+  </Section>
+
+  <Section title="License">
+    <Rows
+      rows={[
+        [
+          "Allowed",
+          "Any use, including commercial, on as many machines as you want. Installing it for your customers and charging for your work. Delivering it inside a machine that you sell.",
+        ],
+        [
+          "Not allowed",
+          "Offering it as a service that several customers share, selling it by itself, or changing the program.",
+        ],
+        ["Not included", "Support or a warranty. It is not a safety system."],
+      ]}
+    />
+    <p><a href="/license">Read the whole license</a></p>
+  </Section>
+</Page>
+
+<style>
+  .columns {
+    gap: 40px 64px;
+  }
+  .form {
+    max-width: 440px;
+  }
+  .block {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+</style>

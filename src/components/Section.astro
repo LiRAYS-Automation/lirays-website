@@ -1,0 +1,33 @@
+---
+interface Props {
+  id?: string;
+  title?: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<section {id}>
+  <div class="inside">
+    {title && <h2>{title}</h2>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  section {
+    max-width: calc(var(--width) + 2 * var(--side));
+    margin: 0 auto;
+    padding: 0 var(--side);
+  }
+  .inside {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: var(--section) 0;
+    border-top: 1px solid var(--ui-line);
+  }
+  section:first-child .inside {
+    border-top: 0;
+  }
+</style>

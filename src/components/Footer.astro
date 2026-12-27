@@ -1,0 +1,99 @@
+---
+import { COMPANY, GUIDE, REPOSITORIES } from "../site.ts";
+import Logo from "./Logo.astro";
+
+const groups = [
+  {
+    name: "Product",
+    links: [
+      ["Download", "/download"],
+      ["Examples", "/examples"],
+      ["Documentation", GUIDE.start],
+      ["Tested sizes", GUIDE.testedSizes],
+      ["License", "/license"],
+    ],
+  },
+  {
+    name: "Company",
+    links: [
+      ["People", "/company"],
+      ["Services", "/company#services"],
+      ["Contact", "/company#contact"],
+      ["Privacy policy", "/privacy"],
+      ["Terms of service", "/terms"],
+    ],
+  },
+  {
+    name: "Open source",
+    links: [
+      ["Command line", `${REPOSITORIES}/lirays-cli`],
+      ["Python", `${REPOSITORIES}/lirays-python`],
+      ["Rust", `${REPOSITORIES}/lirays-rust`],
+      ["TypeScript", `${REPOSITORIES}/lirays-js`],
+    ],
+  },
+];
+---
+
+<footer>
+  <div class="inside">
+    <div class="who stack">
+      <Logo width={180} />
+      <p class="small quiet">
+        LiRAYS Scada is made by <a href={COMPANY}>LiRAYS LLC</a>.
+      </p>
+    </div>
+    <div class="groups">
+      {
+        groups.map(({ name, links }) => (
+          <nav aria-label={name}>
+            <p class="small quiet">{name}</p>
+            {links.map(([word, address]) => (
+              <a href={address}>{word}</a>
+            ))}
+          </nav>
+        ))
+      }
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    border-top: 1px solid var(--ui-line);
+    background: var(--ui-surface);
+  }
+  .inside {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 32px;
+    max-width: calc(var(--width) + 2 * var(--side));
+    margin: 0 auto;
+    padding: 40px var(--side);
+  }
+  .who {
+    flex: 1 1 300px;
+    max-width: 380px;
+  }
+  .groups {
+    display: flex;
+    flex: 1 1 300px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 32px;
+    max-width: 540px;
+  }
+  nav {
+    display: flex;
+    flex: 0 1 150px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  @media (width < 700px) {
+    .groups {
+      justify-content: flex-start;
+    }
+  }
+</style>

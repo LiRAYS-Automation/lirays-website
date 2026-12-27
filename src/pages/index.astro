@@ -1,0 +1,207 @@
+---
+import Ask from "../components/Ask.astro";
+import Chain from "../components/Chain.astro";
+import Film from "../components/Film.astro";
+import Screen from "../components/Screen.astro";
+import Section from "../components/Section.astro";
+import Table from "../components/Table.astro";
+import alarms from "../images/card-alarms.png";
+import history from "../images/card-history.png";
+import views from "../images/card-views.png";
+import view from "../images/view.png";
+import viewNarrow from "../images/view-narrow.png";
+import Page from "../layouts/Page.astro";
+import { GUIDE } from "../site.ts";
+
+const features = [
+  {
+    name: "Views",
+    text: "Draw the plant in the browser, with live values and controls.",
+    image: views,
+    alt: "A tank with an alarm of high level, a pump and their values",
+  },
+  {
+    name: "Alarms",
+    text: "See what is wrong and who acknowledged it, and get an email.",
+    image: alarms,
+    alt: "A list of alarms with their priority, their state and their value",
+  },
+  {
+    name: "History",
+    text: "Look at any past hour in a chart.",
+    image: history,
+    alt: "A chart of the level of two tanks, with the moment of an alarm",
+  },
+];
+const steps = [
+  {
+    name: "Installation",
+    text: "One package on a Linux computer, such as a Raspberry Pi, and one command to prepare it.",
+  },
+  {
+    name: "Variables",
+    text: "Open it in the browser, and say what to read from the equipment.",
+  },
+  {
+    name: "First view",
+    text: "Draw a tank, a pump and a chart, and the operators can use it.",
+  },
+];
+const server = { name: "Server", text: "LiRAYS Scada", isOurs: true };
+---
+
+<Page title="SCADA for industrial plants" place="Product">
+  <Section>
+    <div class="lead stack">
+      <h1>SCADA for industrial plants</h1>
+      <p>
+        See the whole plant from any browser, know at once when something is wrong, and look back at
+        what happened. LiRAYS Scada runs on your own Linux computer, and your data stays there.
+      </p>
+    </div>
+    <div class="row">
+      <a class="button main" href="/download">Download</a>
+      <a class="button" href="/examples">Examples</a>
+      <span class="quiet">Free, including in production.</span>
+    </div>
+    <figure class="screen">
+      <Screen
+        image={view}
+        narrow={viewNarrow}
+        alt="A view of a water treatment plant: two tanks, two pumps, a valve, an alarm of high level and a chart"
+        sizes="(width < 1184px) 100vw, 1120px"
+        isFirst
+      />
+      <figcaption class="small quiet">LiRAYS Scada with a simulated plant.</figcaption>
+    </figure>
+  </Section>
+
+  <Section title="Features">
+    <ul class="columns">
+      {
+        features.map(({ name, text, image, alt }) => (
+          <li>
+            <Screen {image} {alt} sizes="(width < 700px) 100vw, 352px" />
+            <h3 class="shown">{name}</h3>
+            <p>{text}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p>
+      Also remote plants, permissions, and your own programs. <a href={GUIDE.features}>All the features</a>
+    </p>
+  </Section>
+
+  <Section title="First steps">
+    <ol class="columns">
+      {
+        steps.map(({ name, text }, index) => (
+          <li class="step">
+            <h3>
+              {index + 1}. {name}
+            </h3>
+            <p>{text}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <p><a href={GUIDE.installation}>Installation guide</a></p>
+  </Section>
+
+  <Section title="Examples">
+    <div class="example">
+      <Film name="water-treatment" label="A water treatment plant with a tank in alarm" />
+      <div class="stack">
+        <h3>Water treatment</h3>
+        <p>
+          Two tanks, two pumps and a valve, working in a video. A tank fills too much, the alarm
+          arrives, and an operator solves it from the view.
+        </p>
+        <p><a href="/examples">All the examples</a></p>
+      </div>
+    </div>
+  </Section>
+
+  <Section title="Tested sizes">
+    <div class="columns sizes">
+      <div class="stack">
+        <div>
+          <h3>One plant</h3>
+          <p class="quiet">One computer next to the equipment.</p>
+        </div>
+        <Chain parts={[{ name: "Equipment" }, server, { name: "Browser" }]} />
+      </div>
+      <div class="stack">
+        <div>
+          <h3>Several plants</h3>
+          <p class="quiet">One server, and a gateway in each plant.</p>
+        </div>
+        <Chain
+          parts={[
+            { name: "Equipment", text: "of each plant" },
+            { name: "Gateway", text: "in each plant" },
+            server,
+            { name: "Browser" },
+          ]}
+        />
+      </div>
+    </div>
+    <Table
+      head={["Machine", "Variables", "Readings a second"]}
+      rows={[
+        ["Raspberry Pi 3, 1 GB", "50,000", "10,000"],
+        ["Container, 1 core and 1 GB", "50,000", "10,000"],
+        ["Container, 2 cores and 4 GB", "1,000,000", "100,000"],
+      ]}
+      isOfNumbers
+    />
+    <p><a href={GUIDE.testedSizes}>Full test report</a></p>
+  </Section>
+
+  <Section title="Services">
+    <p class="lead">
+      The free version comes without support. LiRAYS LLC can install it for you, support it,
+      and make the drivers and the views that your plant needs. That work is paid.
+    </p>
+    <div><a class="button" href="/company#contact">Contact</a></div>
+  </Section>
+
+  <Ask />
+</Page>
+
+<style>
+  .screen {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .shown {
+    margin: 12px 0 4px;
+  }
+  .step {
+    padding-top: 12px;
+    border-top: 3px solid var(--ui-text);
+  }
+  .example {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: center;
+    gap: 24px 48px;
+  }
+  .sizes {
+    gap: 32px 64px;
+  }
+  .sizes > :first-child {
+    flex-grow: 3;
+  }
+  .sizes > :last-child {
+    flex-grow: 4;
+  }
+  @media (width < 700px) {
+    .example {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

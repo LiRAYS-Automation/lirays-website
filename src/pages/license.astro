@@ -1,0 +1,41 @@
+---
+import { existsSync, readFileSync } from "node:fs";
+import Pending from "../components/Pending.astro";
+import Section from "../components/Section.astro";
+import Page from "../layouts/Page.astro";
+import { DOWNLOADS } from "../site.ts";
+
+/** The license of the newest version or, before there is one, that of the monorepo next to this folder. */
+async function license(): Promise<string> {
+  const answer = await fetch(`${DOWNLOADS}/license.txt`);
+  if (answer.ok) {
+    return answer.text();
+  }
+  const local = "../lirays/packaging/license.txt";
+  return existsSync(local) ? readFileSync(local, "utf8") : "";
+}
+
+const text = await license();
+---
+
+<Page
+  title="License"
+  description="The license agreement of LiRAYS Scada: free for any use, including commercial."
+>
+  <Section>
+    <div class="stack">
+      <h1>License</h1>
+      {(!text || text.includes("DRAFT")) && <Pending>The final license agreement</Pending>}
+      <pre>{text}</pre>
+    </div>
+  </Section>
+</Page>
+
+<style>
+  .stack {
+    max-width: 860px;
+  }
+  pre {
+    white-space: pre-wrap;
+  }
+</style>

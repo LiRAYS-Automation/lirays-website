@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="LiRAYS Scada">
+  <style>@media(prefers-color-scheme:dark){#tile{fill:#f1f3f1}#letter{fill:#292c2a}#dot{fill:#5a5f5c}}</style>
+  <rect id="tile" width="64" height="64" rx="8" fill="#292c2a"/>
+  <g transform="translate(12 12) scale(.4)">
+    <path id="letter" fill="#f1f3f1" d="M6 100A6 6 0 0 1 0 94V6A6 6 0 0 1 6 0H34A6 6 0 0 1 40 6V74A6 6 0 0 0 46 80H54A6 6 0 0 0 60 74V66A6 6 0 0 1 66 60H94A6 6 0 0 1 100 66V94A6 6 0 0 1 94 100Z"/>
+    <path id="dot" fill="#c2c5c1" d="M66 0H94A6 6 0 0 1 100 6V34A6 6 0 0 1 94 40H66A6 6 0 0 1 60 34V6A6 6 0 0 1 66 0Z"/>
+  </g>
+</svg>

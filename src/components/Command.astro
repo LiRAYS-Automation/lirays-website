@@ -1,0 +1,51 @@
+---
+interface Props {
+  lines: readonly string[];
+}
+
+const { lines } = Astro.props;
+---
+
+<div class="command">
+  <pre><code>{lines.join("\n")}</code></pre>
+  <button class="button" type="button">Copy</button>
+</div>
+
+<script>
+  document.addEventListener("click", async ({ target }) => {
+    const button =
+      target instanceof Element ? target.closest<HTMLElement>(".command button") : undefined;
+    const text = button?.parentElement?.querySelector("code")?.textContent;
+    if (button && text) {
+      await navigator.clipboard.writeText(text);
+      button.textContent = "Copied";
+      setTimeout(() => {
+        button.textContent = "Copy";
+      }, 2000);
+    }
+  });
+</script>
+
+<style>
+  .command {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  pre {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 10px 16px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+  .button {
+    flex: none;
+    width: 84px;
+    justify-content: center;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    font-size: var(--brand-text-small);
+  }
+</style>

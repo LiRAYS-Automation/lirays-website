@@ -1,0 +1,133 @@
+---
+import { GUIDE } from "../site.ts";
+import Logo from "./Logo.astro";
+
+export type Place = "Product" | "Examples" | "Documentation" | "Company";
+
+interface Props {
+  place?: Place | undefined;
+}
+
+const { place } = Astro.props;
+const links = [
+  { name: "Product", address: "/" },
+  { name: "Examples", address: "/examples" },
+  { name: "Documentation", address: GUIDE.start },
+  { name: "Services", address: "/company#services" },
+  { name: "Company", address: "/company" },
+];
+---
+
+<header>
+  <div class="inside">
+    <a class="logo" href="/"><Logo width={212} /></a>
+    <nav class="wide" aria-label="Main">
+      {
+        links.map(({ name, address }) => (
+          <a class="link" href={address} aria-current={name === place ? "page" : undefined}>
+            {name}
+          </a>
+        ))
+      }
+      <a class="button main" href="/download">Download</a>
+    </nav>
+    <div class="narrow">
+      <a class="button main" href="/download">Download</a>
+      <details>
+        <summary class="button">Menu</summary>
+        <nav aria-label="Main">
+          {
+            links.map(({ name, address }) => (
+              <a href={address} aria-current={name === place ? "page" : undefined}>
+                {name}
+              </a>
+            ))
+          }
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  header {
+    position: relative;
+    border-bottom: 1px solid var(--ui-line);
+    background: var(--ui-surface);
+  }
+  .inside {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    max-width: calc(var(--width) + 2 * var(--side));
+    height: 72px;
+    margin: 0 auto;
+    padding: 0 var(--side);
+  }
+  .wide,
+  .narrow {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+  .link {
+    display: inline-flex;
+    align-items: center;
+    height: 72px;
+    border-block: 3px solid transparent;
+    text-decoration: none;
+  }
+  .link:hover {
+    text-decoration: underline;
+  }
+  [aria-current] {
+    font-weight: var(--brand-weight-strong);
+  }
+  .link[aria-current] {
+    border-bottom-color: var(--ui-text);
+  }
+  .narrow {
+    display: none;
+    gap: 8px;
+  }
+  .narrow .button {
+    padding: 0 12px;
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  details nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 8px var(--side) 16px;
+    border-block: 1px solid var(--ui-line);
+    background: var(--ui-surface);
+  }
+  details nav a {
+    display: flex;
+    align-items: center;
+    height: var(--brand-control);
+    text-decoration: none;
+  }
+  @media (width < 1000px) {
+    .wide {
+      display: none;
+    }
+    .narrow {
+      display: flex;
+    }
+  }
+  @media (width < 700px) {
+    .logo :global(img) {
+      width: 132px;
+    }
+  }
+</style>

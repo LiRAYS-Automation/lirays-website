@@ -1,0 +1,55 @@
+---
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import Pending from "./Pending.astro";
+
+interface Props {
+  name: string;
+  label: string;
+}
+
+const { name, label } = Astro.props;
+const films = import.meta.glob<string>("../videos/*.mp4", {
+  eager: true,
+  import: "default",
+  query: "?url",
+});
+const covers = import.meta.glob<ImageMetadata>("../videos/*.png", {
+  eager: true,
+  import: "default",
+});
+const film = films[`../videos/${name}.mp4`];
+const cover = covers[`../videos/${name}.png`];
+const poster = cover && (await getImage({ src: cover, format: "webp", width: 1200 }));
+---
+
+{
+  film ? (
+    <video
+      class="frame"
+      src={film}
+      poster={poster?.src}
+      width={cover?.width}
+      height={cover?.height}
+      aria-label={label}
+      controls
+      muted
+      playsinline
+      preload="none"
+    />
+  ) : (
+    <div>
+      <Pending>Video: {label}</Pending>
+    </div>
+  )
+}
+
+<style>
+  video {
+    width: 100%;
+    background: var(--ui-surface);
+  }
+  div {
+    aspect-ratio: 16 / 10;
+  }
+</style>

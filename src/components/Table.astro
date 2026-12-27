@@ -1,0 +1,37 @@
+---
+interface Props {
+  head: readonly string[];
+  rows: readonly (readonly string[])[];
+  /** Whether every column but the first one has numbers. */
+  isOfNumbers?: boolean;
+}
+
+const { head, rows, isOfNumbers = false } = Astro.props;
+---
+
+<table class:list={{ numbers: isOfNumbers }}>
+  <thead>
+    <tr>
+      {head.map((name) => <th scope="col">{name}</th>)}
+    </tr>
+  </thead>
+  <tbody>
+    {
+      rows.map(([name, ...cells]) => (
+        <tr>
+          <th scope="row">{name}</th>
+          {cells.map((cell) => (
+            <td>{cell}</td>
+          ))}
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+
+<style>
+  .numbers :is(th, td):not(:first-child) {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+</style>

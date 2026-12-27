@@ -1,0 +1,169 @@
+/* LiRAYS Scada: the download form, always in the light theme of the site. */
+@font-face {
+  font-family: "Libre Franklin";
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/librefranklin/v20/jizDREVItHgc8qDIbSTKq4XkRiUf2zcZiVbJ.woff2")
+    format("woff2");
+}
+:root {
+  color-scheme: light;
+  --surface: #ffffff;
+  --line: #c2c5c1;
+  --outline: #5a5f5c;
+  --text: #292c2a;
+  --quiet: #5a5f5c;
+  --action: #292c2a;
+  --on-action: #f1f3f1;
+  --wrong: #b3261e;
+}
+html,
+body,
+#app,
+.hl_wrapper--inner,
+.hl_form-builder--main,
+.hl_form-builder--main-full {
+  background: transparent !important;
+}
+
+/* The box */
+#_builder-form#_builder-form {
+  box-sizing: border-box !important;
+  padding: 24px !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 4px !important;
+  background: var(--surface) !important;
+  box-shadow: none !important;
+  color: var(--text) !important;
+}
+#_builder-form#_builder-form :is(label, p, a, div, span, button, input) {
+  font-family: "Libre Franklin", Arial, sans-serif !important;
+  letter-spacing: 0 !important;
+}
+#_builder-form#_builder-form .form-field-wrapper {
+  margin-bottom: 16px !important;
+  padding: 0 !important;
+}
+#_builder-form#_builder-form .form-field-wrapper:last-child {
+  margin-bottom: 0 !important;
+}
+#_builder-form#_builder-form .fields-container {
+  margin: 0 !important;
+}
+#_builder-form#_builder-form .form-builder--item {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* The email */
+#_builder-form#_builder-form label {
+  margin-bottom: 6px !important;
+  color: var(--text) !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+}
+#_builder-form#_builder-form label[for="email"] span,
+#_builder-form#_builder-form label[for$="-checkbox-container"] {
+  display: none !important;
+}
+#_builder-form#_builder-form input[type="email"] {
+  box-sizing: border-box !important;
+  height: 44px !important;
+  border: 1px solid var(--outline) !important;
+  border-radius: 4px !important;
+  background: var(--surface) !important;
+  box-shadow: none !important;
+  color: var(--text) !important;
+  font-size: 16px !important;
+}
+#_builder-form#_builder-form ::placeholder,
+#_builder-form#_builder-form .email-input svg {
+  color: var(--quiet) !important;
+}
+#_builder-form#_builder-form :is(input, button, a):focus-visible {
+  outline: 3px solid var(--outline) !important;
+  outline-offset: 2px !important;
+}
+
+/* The news */
+#_builder-form#_builder-form .standard-checkbox-container {
+  align-items: flex-start !important;
+  margin: 0 !important;
+}
+#_builder-form#_builder-form .standard-checkbox-container label {
+  margin: 0 0 0 10px !important;
+}
+#_builder-form#_builder-form input[type="checkbox"] {
+  flex: none !important;
+  box-sizing: border-box !important;
+  width: 20px !important;
+  height: 20px !important;
+  margin: 3px 0 0 !important;
+  border: 1px solid var(--outline) !important;
+  border-radius: 4px !important;
+  background: var(--surface) !important;
+}
+#_builder-form#_builder-form input[type="checkbox"]:checked {
+  border-color: var(--action) !important;
+  background: var(--action) !important;
+}
+#_builder-form#_builder-form input[type="checkbox"]:checked::after {
+  top: 2px !important;
+  left: 6px !important;
+  border-color: var(--on-action) !important;
+}
+
+/* The button */
+#_builder-form#_builder-form button[type="submit"] {
+  min-height: 44px !important;
+  padding: 0 20px !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+  background: var(--action) !important;
+  box-shadow: none !important;
+}
+#_builder-form#_builder-form button[type="submit"] * {
+  color: var(--on-action) !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+}
+
+/* The words under it, and the errors */
+#_builder-form#_builder-form .text-element {
+  padding: 0 !important;
+  color: var(--quiet) !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+}
+#_builder-form#_builder-form .text-element * {
+  margin: 0 !important;
+  font-size: 14px !important;
+  text-align: left !important;
+}
+#_builder-form#_builder-form .text-element a {
+  color: var(--text) !important;
+  text-underline-offset: 4px !important;
+}
+#_builder-form#_builder-form .error {
+  margin-top: 6px !important;
+  color: var(--wrong) !important;
+  font-size: 14px !important;
+}
+
+/* While it is sent, and the answer */
+#_builder-form#_builder-form button[type="submit"] :is(div, p) {
+  margin: 0 !important;
+  line-height: 24px !important;
+}
+.v-moon2 {
+  background-color: var(--text) !important;
+}
+.v-moon3 {
+  border-color: var(--text) !important;
+}
+.thank-you-message,
+.thank-you-message * {
+  color: var(--text) !important;
+  font-family: "Libre Franklin", Arial, sans-serif !important;
+}

@@ -1,0 +1,60 @@
+---
+/** A picture of LiRAYS Scada. */
+
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  /** How wide it is on the page, as in `sizes` of an `img`. */
+  sizes: string;
+  /** Another picture for a narrow screen. */
+  narrow?: ImageMetadata;
+  isFirst?: boolean;
+}
+
+const { image, alt, sizes, narrow, isFirst = false } = Astro.props;
+
+async function pictureOf(src: ImageMetadata) {
+  const widths = [480, 800, 1200, 1800].filter((width) => width < src.width);
+  const made = await getImage({ src, format: "webp", widths: [...widths, src.width], quality: 85 });
+  return { srcset: made.srcSet.attribute, src: made.src, width: src.width, height: src.height };
+}
+
+const wide = await pictureOf(image);
+const little = narrow && (await pictureOf(narrow));
+---
+
+<picture class="frame">
+  {
+    little && (
+      <source
+        media="(width < 700px)"
+        srcset={little.srcset}
+        sizes="100vw"
+        width={little.width}
+        height={little.height}
+      >
+    )
+  }
+  <img
+    src={wide.src}
+    srcset={wide.srcset}
+    {sizes}
+    {alt}
+    width={wide.width}
+    height={wide.height}
+    loading={isFirst ? "eager" : "lazy"}
+    fetchpriority={isFirst ? "high" : undefined}
+  >
+</picture>
+
+<style>
+  picture {
+    display: block;
+  }
+  img {
+    width: 100%;
+  }
+</style>

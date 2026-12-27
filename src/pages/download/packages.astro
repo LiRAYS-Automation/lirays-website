@@ -1,0 +1,301 @@
+---
+import Command from "../../components/Command.astro";
+import Rows from "../../components/Rows.astro";
+import Section from "../../components/Section.astro";
+import Page from "../../layouts/Page.astro";
+import { DOWNLOADS, GUIDE } from "../../site.ts";
+
+type Processor = "amd64" | "arm64";
+
+const IMAGE = "ghcr.io/lirays-automation/lirays-server";
+const UFW = ["sudo ufw allow 443/tcp"];
+const systems = [
+  {
+    id: "pi",
+    name: "Raspberry Pi OS",
+    needs: "It needs the 64-bit version of Raspberry Pi OS.",
+    processors: ["arm64"],
+    kind: "deb",
+    install: (file: string) => [`sudo apt install ./${file}`],
+    firewall: UFW,
+  },
+  {
+    id: "deb",
+    name: "Debian or Ubuntu",
+    needs: "Debian 12 or later, or Ubuntu 22.04 or later.",
+    processors: ["amd64", "arm64"],
+    kind: "deb",
+    install: (file: string) => [`sudo apt install ./${file}`],
+    firewall: UFW,
+  },
+  {
+    id: "rpm",
+    name: "Red Hat, Rocky or Alma",
+    needs: "Version 9 or later.",
+    processors: ["amd64", "arm64"],
+    kind: "rpm",
+    install: (file: string) => [`sudo dnf install ./${file}`],
+    firewall: [
+      "sudo firewall-cmd --permanent --add-service=https",
+      "sudo firewall-cmd --reload",
+    ],
+  },
+  {
+    id: "tar",
+    name: "Other Linux",
+    needs: "It needs glibc 2.28 or later, and systemd.",
+    processors: ["amd64", "arm64"],
+    kind: "tar.gz",
+    install: (file: string) => [`tar xzf ${file}`, "cd lirays-server-*/", "sudo ./install.sh"],
+    firewall: undefined,
+  },
+] satisfies {
+  id: string;
+  name: string;
+  needs: string;
+  processors: Processor[];
+  kind: string;
+  install: (file: string) => string[];
+  firewall: string[] | undefined;
+}[];
+const choices = systems.flatMap(({ id, processors, kind, install, firewall }) =>
+  processors.map((processor) => {
+    const file = `lirays-server-${processor}.${kind}`;
+    const choice = processors.length > 1 ? `${id}-${processor}` : id;
+    return { choice, file, install: install(file), firewall };
+  }),
+);
+---
+
+<Page title="Installer" isHidden>
+  <Section>
+    <div class="pick">
+      <div class="lead stack">
+        <h1>Installer</h1>
+        <p>Choose the machine where LiRAYS Scada will run, and follow the steps.</p>
+      </div>
+      <form>
+        <div class="fields">
+          <div class="field">
+            <label for="system">System of the machine</label>
+            <select id="system">
+              {systems.map(({ id, name }) => <option value={id}>{name}</option>)}
+              <option value="docker">Docker</option>
+            </select>
+          </div>
+          <div class="field processor">
+            <label for="processor">Processor</label>
+            <select id="processor">
+              <option value="amd64">Intel or AMD, 64 bits</option>
+              <option value="arm64">ARM, 64 bits</option>
+            </select>
+          </div>
+        </div>
+        <div class="stack close small quiet">
+          {systems.map(({ id, needs }) => <p data-system={id}>{needs}</p>)}
+          <p data-system="docker">The image is for Intel, AMD and ARM processors of 64 bits.</p>
+          <p class="processor">
+            To know the processor, run <code>uname -m</code> on the machine: <code>x86_64</code> is Intel
+            or AMD, and <code>aarch64</code> is ARM.
+          </p>
+        </div>
+      </form>
+      {
+        choices.map(({ choice, file, install, firewall }) => (
+          <ol data-choice={choice}>
+            <li>
+              <h2>1. Download</h2>
+              <div>
+                <p>
+                  <a class="button main" href={`${DOWNLOADS}/${file}`}>Download {file}</a>
+                </p>
+                <p class="small quiet">
+                  If you download it on another computer, copy it to the machine. Or download it from
+                  the machine itself:
+                </p>
+                <Command lines={[`curl -fLO ${DOWNLOADS}/${file}`]} />
+              </div>
+            </li>
+            <li>
+              <h2>2. Installation</h2>
+              <div>
+                <p>In the folder of the file:</p>
+                <Command lines={install} />
+              </div>
+            </li>
+            <li>
+              <h2>3. Preparation</h2>
+              <div>
+                <Command lines={["sudo lirays-server init"]} />
+                <p>
+                  It shows the license, asks for the name of the plant, its time zone and the first
+                  administrator, and starts the server.
+                </p>
+                <p>
+                  At the end it shows the key of the backups. Keep it away from this machine: without
+                  it, no backup can be opened.
+                </p>
+              </div>
+            </li>
+            <li>
+              <h2>4. First login</h2>
+              <div>
+                <p>
+                  Open in a browser the address that it shows, and log in. The first time, the browser
+                  warns that it does not know the certificate: that is expected.
+                </p>
+                <p class="small quiet">
+                  If the machine has a firewall, open its port 443{firewall ? ":" : "."}
+                </p>
+                {firewall && <Command lines={firewall} />}
+              </div>
+            </li>
+          </ol>
+        ))
+      }
+      <ol data-choice="docker">
+        <li>
+          <h2>1. Download</h2>
+          <div>
+            <p>
+              <a class="button main" href={`${DOWNLOADS}/compose.yaml`}>Download compose.yaml</a>
+            </p>
+            <p class="small quiet">Or from the machine itself:</p>
+            <Command lines={[`curl -fLO ${DOWNLOADS}/compose.yaml`]} />
+          </div>
+        </li>
+        <li>
+          <h2>2. Preparation</h2>
+          <div>
+            <p>Read the license:</p>
+            <Command lines={[`docker run --rm ${IMAGE} license`]} />
+            <p>
+              In <code>compose.yaml</code>, change what is after each arrow and accept the license.
+              Then write the password of the first administrator in <code>admin_password.txt</code>,
+              next to it.
+            </p>
+          </div>
+        </li>
+        <li>
+          <h2>3. Start</h2>
+          <div>
+            <Command lines={["docker compose up -d"]} />
+            <p>
+              Get the key of the backups, and keep it away from this machine: without it, no backup
+              can be opened.
+            </p>
+            <Command lines={["docker compose exec lirays lirays-server backup key"]} />
+          </div>
+        </li>
+        <li>
+          <h2>4. First login</h2>
+          <div>
+            <p>
+              Open in a browser one of the addresses that you wrote in <code>LIRAYS_TLS_NAMES</code>,
+              and log in. The first time, the browser warns that it does not know the certificate:
+              that is expected.
+            </p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </Section>
+
+  <Section title="After the installation">
+    <Rows
+      rows={[
+        ["First plant", "Create the variables, say what reads them, and draw the first view.", GUIDE.firstPlant],
+        ["Certificate", "End the warning of the browser.", GUIDE.certificate],
+        ["Plant gateways", "Read a plant that is far from the server. It uses the same package.", GUIDE.gateways],
+        ["Installation guide", "Every step in detail, also without internet, and how to check that a file is ours.", GUIDE.installation],
+      ]}
+    />
+  </Section>
+</Page>
+
+<style>
+  .pick {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    border: 1px solid var(--ui-line);
+    border-radius: var(--brand-corner);
+    background: var(--ui-surface);
+  }
+  .fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+  }
+  .field {
+    display: flex;
+    flex: 1 1 260px;
+    flex-direction: column;
+    gap: 6px;
+  }
+  select {
+    width: 100%;
+    height: var(--brand-control);
+    padding: 0 12px;
+    border: 1px solid var(--ui-outline);
+    border-radius: var(--brand-corner);
+    background: var(--ui-surface);
+    color: inherit;
+    font: inherit;
+  }
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    padding: 20px 0;
+    border-top: 1px solid var(--ui-line);
+  }
+  li > h2 {
+    flex: 0 0 200px;
+    font: var(--brand-weight-strong) var(--brand-text-normal) / 1.6 var(--font-text);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  li > div {
+    display: flex;
+    flex: 1 1 300px;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    max-width: 800px;
+  }
+  @media (width < 700px) {
+    li > h2 {
+      flex-basis: 100%;
+    }
+  }
+
+  [data-choice],
+  [data-system],
+  .pick:has([value="pi"]:checked, [value="docker"]:checked) .processor {
+    display: none;
+  }
+  .pick:has([value="pi"]:checked) :is([data-choice="pi"], [data-system="pi"]),
+  .pick:has([value="docker"]:checked) :is([data-choice="docker"], [data-system="docker"]),
+  .pick:has([value="deb"]:checked) [data-system="deb"],
+  .pick:has([value="rpm"]:checked) [data-system="rpm"],
+  .pick:has([value="tar"]:checked) [data-system="tar"],
+  .pick:has([value="deb"]:checked):has([value="amd64"]:checked) [data-choice="deb-amd64"],
+  .pick:has([value="deb"]:checked):has([value="arm64"]:checked) [data-choice="deb-arm64"],
+  .pick:has([value="rpm"]:checked):has([value="amd64"]:checked) [data-choice="rpm-amd64"],
+  .pick:has([value="rpm"]:checked):has([value="arm64"]:checked) [data-choice="rpm-arm64"],
+  .pick:has([value="tar"]:checked):has([value="amd64"]:checked) [data-choice="tar-amd64"],
+  .pick:has([value="tar"]:checked):has([value="arm64"]:checked) [data-choice="tar-arm64"] {
+    display: block;
+  }
+</style>

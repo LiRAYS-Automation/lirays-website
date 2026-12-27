@@ -1,0 +1,40 @@
+---
+/** The form of GoHighLevel. Its own program gives it its height. */
+import { FORM } from "../site.ts";
+
+const id = `inline-${FORM.id}`;
+---
+
+<div>
+  <iframe
+    src={`${FORM.origin}/widget/form/${FORM.id}`}
+    {id}
+    title="Form to get the link of the download"
+    data-layout="{'id':'INLINE'}"
+    data-trigger-type="alwaysShow"
+    data-trigger-value=""
+    data-activation-type="alwaysActivated"
+    data-activation-value=""
+    data-deactivation-type="neverDeactivate"
+    data-deactivation-value=""
+    data-form-name="Form 9"
+    data-height="304"
+    data-layout-iframe-id={id}
+    data-form-id={FORM.id}
+    data-cookie-consent="true"
+    data-cookie-consent-provider="auto"></iframe>
+</div>
+<script is:inline async src={`${FORM.origin}/js/form_embed.js`}></script>
+
+<style>
+  div {
+    min-height: 304px;
+  }
+  iframe {
+    display: block;
+    width: 100%;
+    height: 304px;
+    border: 0;
+    border-radius: var(--brand-corner);
+  }
+</style>

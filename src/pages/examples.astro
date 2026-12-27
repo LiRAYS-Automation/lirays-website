@@ -1,0 +1,98 @@
+---
+import Ask from "../components/Ask.astro";
+import Film from "../components/Film.astro";
+import Section from "../components/Section.astro";
+import Page from "../layouts/Page.astro";
+import { GUIDE } from "../site.ts";
+
+const examples = [
+  {
+    name: "Water treatment",
+    text: "Two tanks, two pumps and a valve. A tank fills too much, and an operator solves it from the view.",
+    shows: [
+      "Views with live values and controls",
+      "Alarm of high level, and who acknowledged it",
+      "Chart of the last minutes",
+    ],
+    video: "water-treatment",
+    steps: GUIDE.firstPlant,
+  },
+  {
+    name: "Pumping stations",
+    text: "Three stations far from each other, on one server. One of them loses its connection, and its values arrive later.",
+    shows: [
+      "A gateway in each station",
+      "Values that arrive after the connection returns",
+      "Permissions of each station",
+    ],
+    video: "pumping-stations",
+    steps: GUIDE.gateways,
+  },
+  {
+    name: "Packing machine",
+    text: "A Raspberry Pi reads the signals of a machine. This one is real, on a test bench.",
+    shows: [
+      "Pins of the Raspberry Pi",
+      "Pieces a minute, in a chart",
+      "Email when the machine stops",
+    ],
+    video: "packing-machine",
+    steps: GUIDE.start,
+  },
+];
+---
+
+<Page
+  title="Examples"
+  place="Examples"
+  description="Videos of LiRAYS Scada working in a water treatment plant, pumping stations and a packing machine, with the steps to make the same."
+>
+  <Section>
+    <div class="lead stack">
+      <h1>Examples</h1>
+      <p>
+        Each example has a video of LiRAYS Scada working, and the steps to make the same on your own
+        server. The plants are simulated, except where it says otherwise.
+      </p>
+    </div>
+  </Section>
+  {
+    examples.map(({ name, text, shows, video, steps }) => (
+      <Section id={video}>
+        <div class="example">
+          <Film name={video} label={name} />
+          <div class="stack">
+            <h2>{name}</h2>
+            <p>{text}</p>
+            <ul>
+              {shows.map((one) => (
+                <li>{one}</li>
+              ))}
+            </ul>
+            <p>
+              <a href={steps}>Steps</a>
+            </p>
+          </div>
+        </div>
+      </Section>
+    ))
+  }
+  <Ask />
+</Page>
+
+<style>
+  .example {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: center;
+    gap: 24px 48px;
+  }
+  ul {
+    padding-left: 20px;
+  }
+  @media (width < 700px) {
+    .example {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

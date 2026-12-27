@@ -1,0 +1,11 @@
+---
+import logo from "../brand/logo-with-name-on-light.svg?url";
+
+interface Props {
+  width: number;
+}
+
+const { width } = Astro.props;
+---
+
+<img src={logo} alt="LiRAYS Scada" {width}>

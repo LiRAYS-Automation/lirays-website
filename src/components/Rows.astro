@@ -1,0 +1,39 @@
+---
+interface Props {
+  /** The name, the text and, if the name is a link, its address. */
+  rows: readonly (readonly [string, string, string?])[];
+}
+
+const { rows } = Astro.props;
+---
+
+<dl>
+  {
+    rows.map(([name, text, address]) => (
+      <div>
+        <dt>{address ? <a href={address}>{name}</a> : name}</dt>
+        <dd>{text}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 32px;
+    padding: 14px 0;
+  }
+  div + div {
+    border-top: 1px solid var(--ui-line);
+  }
+  dt {
+    flex: 0 0 240px;
+    font-weight: var(--brand-weight-strong);
+  }
+  dd {
+    flex: 1 1 300px;
+    max-width: 680px;
+  }
+</style>

@@ -1,0 +1,112 @@
+/* Made by scripts/build.mjs from tokens/. Do not edit. */
+:root {
+  --brand-iron: #292c2a;
+  --brand-enamel: #5a5f5c;
+  --brand-stone: #c2c5c1;
+  --brand-plate: #f1f3f1;
+  --brand-font-title: "National Park", Arial, sans-serif;
+  --brand-font-text: "Libre Franklin", Arial, sans-serif;
+  --brand-weight-title: 600;
+  --brand-weight-text: 400;
+  --brand-weight-strong: 600;
+  --brand-tracking-title: 0.12em;
+  --brand-text-small: 14px;
+  --brand-text-normal: 16px;
+  --brand-text-section: 20px;
+  --brand-text-title: 28px;
+  --brand-space-1: 4px;
+  --brand-space-2: 8px;
+  --brand-space-3: 16px;
+  --brand-space-4: 32px;
+  --brand-space-5: 64px;
+  --brand-control: 44px;
+  --brand-compact-text: 14px;
+  --brand-compact-section: 16px;
+  --brand-compact-title: 20px;
+  --brand-compact-figure: 24px;
+  --brand-compact-control: 32px;
+  --brand-compact-row: 28px;
+  --brand-corner: 4px;
+}
+
+/* The theme of the system, unless data-theme on <html> says light or dark. */
+:root {
+  color-scheme: light;
+  --ui-background: #f1f3f1;
+  --ui-surface: #ffffff;
+  --ui-line: #c2c5c1;
+  --ui-outline: #5a5f5c;
+  --ui-text: #292c2a;
+  --ui-text-quiet: #5a5f5c;
+  --ui-action: #292c2a;
+  --ui-on-action: #f1f3f1;
+  --ui-signal-red: #b3261e;
+  --ui-signal-orange: #9c4a00;
+  --ui-signal-ochre: #6f5a00;
+  --ui-signal-blue: #2c5a85;
+  --ui-signal-red-fill: #b3261e;
+  --ui-signal-orange-fill: #9c4a00;
+  --ui-signal-ochre-fill: #6f5a00;
+  --ui-signal-blue-fill: #2c5a85;
+  --ui-on-signal: #ffffff;
+  --ui-chart-1: #0750a0;
+  --ui-chart-2: #15999a;
+  --ui-chart-3: #773962;
+  --ui-chart-4: #948904;
+  --ui-chart-5: #8f80d8;
+  --ui-chart-6: #296c00;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ui-background: #1b1d1c;
+    --ui-surface: #292c2a;
+    --ui-line: #5a5f5c;
+    --ui-outline: #c2c5c1;
+    --ui-text: #f1f3f1;
+    --ui-text-quiet: #c2c5c1;
+    --ui-action: #f1f3f1;
+    --ui-on-action: #292c2a;
+    --ui-signal-red: #f28b82;
+    --ui-signal-orange: #eda35a;
+    --ui-signal-ochre: #dcc25c;
+    --ui-signal-blue: #8fb8dc;
+    --ui-signal-red-fill: #b3261e;
+    --ui-signal-orange-fill: #9c4a00;
+    --ui-signal-ochre-fill: #6f5a00;
+    --ui-signal-blue-fill: #2c5a85;
+    --ui-on-signal: #ffffff;
+    --ui-chart-1: #177bba;
+    --ui-chart-2: #25b2a3;
+    --ui-chart-3: #b75983;
+    --ui-chart-4: #a1a218;
+    --ui-chart-5: #9493d9;
+    --ui-chart-6: #338937;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ui-background: #1b1d1c;
+  --ui-surface: #292c2a;
+  --ui-line: #5a5f5c;
+  --ui-outline: #c2c5c1;
+  --ui-text: #f1f3f1;
+  --ui-text-quiet: #c2c5c1;
+  --ui-action: #f1f3f1;
+  --ui-on-action: #292c2a;
+  --ui-signal-red: #f28b82;
+  --ui-signal-orange: #eda35a;
+  --ui-signal-ochre: #dcc25c;
+  --ui-signal-blue: #8fb8dc;
+  --ui-signal-red-fill: #b3261e;
+  --ui-signal-orange-fill: #9c4a00;
+  --ui-signal-ochre-fill: #6f5a00;
+  --ui-signal-blue-fill: #2c5a85;
+  --ui-on-signal: #ffffff;
+  --ui-chart-1: #177bba;
+  --ui-chart-2: #25b2a3;
+  --ui-chart-3: #b75983;
+  --ui-chart-4: #a1a218;
+  --ui-chart-5: #9493d9;
+  --ui-chart-6: #338937;
+}

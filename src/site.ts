@@ -1,0 +1,21 @@
+/** The addresses outside of this website, and those of the documentation that its pages link to. */
+export const REPOSITORIES = "https://github.com/LiRAYS-Automation";
+export const DOWNLOADS = `${REPOSITORIES}/lirays-downloads/releases/latest/download`;
+export const COMPANY = "https://www.lirays.com";
+
+/** The form of GoHighLevel that asks for the email. Its look is in `forms/download.css`. */
+export const FORM = { id: "Y7geaulkE45twlmFf16p", origin: "https://ops-link.lirays.com" };
+
+/** The email for who wants to talk to us. */
+export const EMAIL = "info@lirays.com";
+
+/** Where each subject is explained. They all go to the first page until theirs exist. */
+export const GUIDE = {
+  start: "/documentation",
+  features: "/documentation",
+  installation: "/documentation",
+  firstPlant: "/documentation",
+  certificate: "/documentation",
+  gateways: "/documentation",
+  testedSizes: "/documentation",
+};
