@@ -55,6 +55,27 @@ const whole = page === "/" ? `LiRAYS Scada: ${title}` : `${title} | LiRAYS Scada
   </body>
 </html>
 
+<script>
+  /** The UTM parameters of the visit stay in the address from page to page, up to the download form. */
+  const origin = [...new URLSearchParams(location.search)].filter(([name]) =>
+    name.startsWith("utm_"),
+  );
+
+  const carry = ({ target }: Event) => {
+    const link = target instanceof Element ? target.closest("a") : undefined;
+    if (!link || link.origin !== location.origin) return;
+    const address = new URL(link.href);
+    for (const [name, value] of origin) {
+      if (!address.searchParams.has(name)) address.searchParams.set(name, value);
+    }
+    link.href = address.href;
+  };
+
+  if (origin.length > 0) {
+    for (const event of ["pointerdown", "click"]) document.addEventListener(event, carry);
+  }
+</script>
+
 <style>
   .skip {
     position: absolute;

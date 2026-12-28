@@ -12,7 +12,7 @@ Look first at the [requirements](/documentation/first-steps/requirements). To in
 
 ## 1. Get the file
 
-In [Download](/download), write your email, and you get the link to the page with the files. Choose the system and the processor, and it gives you the command.
+In [Download](/download), fill in the form, and you get by email the link to the page with the files. Choose the system and the processor, and it gives you the command.
 
 If you do not know the processor:
 

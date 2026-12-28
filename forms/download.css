@@ -55,7 +55,7 @@ body,
   padding: 0 !important;
 }
 
-/* The email */
+/* The name, the email and the company */
 #_builder-form#_builder-form label {
   margin-bottom: 6px !important;
   color: var(--text) !important;
@@ -63,11 +63,11 @@ body,
   font-weight: 400 !important;
   line-height: 1.6 !important;
 }
-#_builder-form#_builder-form label[for="email"] span,
 #_builder-form#_builder-form label[for$="-checkbox-container"] {
   display: none !important;
 }
-#_builder-form#_builder-form input[type="email"] {
+#_builder-form#_builder-form input:is([type="email"], [type="text"]):not(.multiselect__input),
+#_builder-form#_builder-form .multiselect__tags {
   box-sizing: border-box !important;
   height: 44px !important;
   border: 1px solid var(--outline) !important;
@@ -78,12 +78,81 @@ body,
   font-size: 16px !important;
 }
 #_builder-form#_builder-form ::placeholder,
+#_builder-form#_builder-form .multiselect__placeholder,
 #_builder-form#_builder-form .email-input svg {
   color: var(--quiet) !important;
 }
 #_builder-form#_builder-form :is(input, button, a):focus-visible {
   outline: 3px solid var(--outline) !important;
   outline-offset: 2px !important;
+}
+
+#_builder-form#_builder-form input[type="text"]:not(.multiselect__input) {
+  padding-left: 12px !important;
+}
+#_builder-form#_builder-form ::placeholder {
+  font-family: "Libre Franklin", Arial, sans-serif !important;
+}
+
+/* The lists: the industry and the use */
+#_builder-form#_builder-form .multiselect {
+  min-height: 44px !important;
+  color: var(--text) !important;
+  font-size: 16px !important;
+}
+#_builder-form#_builder-form .multiselect__tags {
+  display: flex !important;
+  align-items: center !important;
+  min-height: 44px !important;
+  padding: 0 40px 0 12px !important;
+}
+#_builder-form#_builder-form .multiselect :is(.multiselect__placeholder, .multiselect__single, .multiselect__input) {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  font-size: 16px !important;
+  line-height: 24px !important;
+}
+#_builder-form#_builder-form .multiselect :is(.multiselect__single, .multiselect__input) {
+  color: var(--text) !important;
+}
+#_builder-form#_builder-form .multiselect__select {
+  height: 42px !important;
+}
+#_builder-form#_builder-form .multiselect__select::before {
+  border-color: var(--quiet) transparent transparent !important;
+}
+#_builder-form#_builder-form .multiselect:focus-within .multiselect__tags {
+  outline: 3px solid var(--outline) !important;
+  outline-offset: 2px !important;
+}
+#_builder-form#_builder-form .multiselect__input:focus-visible {
+  outline: none !important;
+}
+#_builder-form#_builder-form .multiselect__content-wrapper {
+  border: 1px solid var(--outline) !important;
+  border-radius: 4px !important;
+  background: var(--surface) !important;
+  box-shadow: none !important;
+}
+#_builder-form#_builder-form .multiselect__option {
+  min-height: 40px !important;
+  padding: 8px 12px !important;
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  line-height: 24px !important;
+}
+#_builder-form#_builder-form .multiselect__option::after {
+  display: none !important;
+}
+#_builder-form#_builder-form .multiselect__option--selected {
+  font-weight: 600 !important;
+}
+#_builder-form#_builder-form .multiselect__option--highlight {
+  background: var(--action) !important;
+  color: var(--on-action) !important;
 }
 
 /* The news */

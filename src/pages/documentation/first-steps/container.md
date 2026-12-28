@@ -12,7 +12,7 @@ The image works on Intel, AMD and ARM of 64 bits, runs without being root, and k
 
 ## 1. Get the file
 
-In [Download](/download), write your email, and you get the link to the page with the files. Choose **Docker**, and download `compose.yaml` to a folder of its own, such as `lirays`.
+In [Download](/download), fill in the form, and you get by email the link to the page with the files. Choose **Docker**, and download `compose.yaml` to a folder of its own, such as `lirays`.
 
 ## 2. Read the license
 
